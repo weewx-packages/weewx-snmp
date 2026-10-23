@@ -14,15 +14,29 @@ A branch download does not contain those catalog repairs.
 
 ## Install
 
+An existing WeeWX station is required. Replace `/path/to/weewx.conf`
+with its configuration file before running the commands.
+
 The catalog release requires Python >=3.10,<3.15 and WeeWX >=5.5,<6.
+
+Before running the commands, activate the existing virtual environment that
+runs your WeeWX service. Both `python` and `weectl` must come from that
+environment. For an OS-packaged WeeWX installation, use compatible distribution
+packages instead, or migrate WeeWX and its service to a virtual environment
+first. Installing into an unrelated virtual environment will not supply the
+running service with dependencies.
 
 Use the dependency versions exercised with this catalog archive. It uses the
 PySNMP 4 API, not the API in current PySNMP major releases. Install into the
-same environment as WeeWX:
+activated environment:
 
 ```sh
 python -m pip install 'pysnmp==4.4.12' 'pyasn1==0.4.8' 'pysmi==1.6.3' 'pyasyncore==1.0.5' 'pyasynchat==1.0.5'
 ```
+
+Use the explicit dependencies above for the catalog archive. The mirror's
+`requirements.txt` is a legacy source list, includes standard-library
+`threading`, and does not constrain the PySNMP API.
 
 The `pyasyncore` and `pyasynchat` packages replace removed standard-library
 modules on newer Python versions. SNMPv3 authentication/privacy also depends on
@@ -34,9 +48,9 @@ Use the `weectl` from your WeeWX Python environment:
 weectl extension install https://github.com/weewx-packages/catalog/releases/download/snmp/v0.4.post1/snmp-0.4.post1.tar.gz --config=/path/to/weewx.conf
 ```
 
-Replace `/path/to/weewx.conf` with your station configuration. Stock WeeWX 5
-accepts this fixed URL or a downloaded copy of the same archive. No catalog
-integration is required. Restart WeeWX yourself after configuration changes.
+Stock WeeWX 5 accepts this fixed URL or a downloaded copy of the same archive.
+No catalog integration is required. Restart WeeWX yourself after configuration
+changes.
 
 ## Add one measurement
 

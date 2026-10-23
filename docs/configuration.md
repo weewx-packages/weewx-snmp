@@ -30,11 +30,8 @@ Each subsection contains of the following information:
   If omitted, global options apply. (optional)
 * `data_binding`: data binding to use for storage
   (or `None` if no extra data binding is to be used)
-* `include`: include configuration data from the file indicated by this
-  option into the `[SNMP]` section. Use absolute path. This is to
-  increase readability of the configuration only. It is up to you to
-  decide wether to put the configuration data directly into `weewx.conf`
-  or into the include file.
+* `include`: Catalog 0.4.post1 does not read this option or load another file.
+  Put device subsections directly under `[SNMP]` in `weewx.conf`.
 
 ### Connection configuration
 
@@ -44,7 +41,10 @@ Each subsection contains of the following information:
 * `timeout`: request timeout (optional, default is 0.5s)
 * `retries`: request retries (0 is no retries) (optional, default is
    no retries)
-* `query_interval`: query interval (optional, default 5s)
+* `query_interval`: Omit this option in catalog 0.4.post1 to use the built-in
+  five-second interval. An explicit value from `weewx.conf` remains a string;
+  the polling thread passes it to `time.sleep` and stops with `TypeError`
+  after its first query. Changing the interval requires a runtime repair.
 
 ### Authentication configuration
 
@@ -180,8 +180,6 @@ table or the `firstlast` accumulator, not both.
         # host and port to be connected
         host = replace_me
         port = 161
-        # optional
-        #query_interval = 5
 
         # authentication data
         protocol_version = 2c # possible values '1', '2c', '3'

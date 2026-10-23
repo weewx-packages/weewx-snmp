@@ -55,7 +55,6 @@ at the ENTITY-SENSOR-MIB OID below:
         port = 161
         protocol_version = 2c
         community = YOUR_READ_COMMUNITY
-        query_interval = 5
         [[[loop]]]
             [[[[iso.3.6.1.2.1.99.1.1.1.4.1]]]]
                 name = extraTemp1
@@ -64,6 +63,8 @@ at the ENTITY-SENSOR-MIB OID below:
                 group = group_temperature
 ```
 
+Leave `query_interval` unset in this release; the
+[configuration reference](docs/configuration.md) explains the polling limit.
 Replace host, community, OID and conversion with your device's values. OID
 scaling varies by device; this example does not assert sensor compatibility.
 `data_binding = None` disables the extra archive while retaining LOOP injection.
